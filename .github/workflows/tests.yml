@@ -1,15 +1,15 @@
 name: tests
 
+# Manual only (30 November 2026): this repository is public, and the
+# organization's self-hosted runners do not serve public repositories, while
+# GitHub-hosted runners are banned. Runs only if the owner changes one of those.
 on:
-  push:
-    branches: [ main ]
-  pull_request:
   workflow_dispatch:
 
 jobs:
   test:
     name: PHP ${{ matrix.php }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64]
 
     strategy:
       fail-fast: false
